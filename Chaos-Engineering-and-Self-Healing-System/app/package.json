@@ -1,0 +1,14 @@
+{
+  "name": "chaos-engineering-self-healing",
+  "version": "1.0.0",
+  "description": "Mini DevOps project: Chaos Engineering and Kubernetes Self-Healing",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "prom-client": "^15.1.3"
+  }
+}
+
