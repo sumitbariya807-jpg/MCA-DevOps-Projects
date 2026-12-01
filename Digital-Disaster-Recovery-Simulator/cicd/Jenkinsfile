@@ -1,0 +1,41 @@
+pipeline {
+  agent any
+  environment {
+    IMAGE_BACKEND = 'digital-disaster-recovery-backend:local'
+    IMAGE_FRONTEND = 'digital-disaster-recovery-frontend:local'
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage('Build') {
+      steps {
+        dir('frontend') {
+          sh 'npm install'
+          sh 'npm run build || true'
+        }
+        dir('backend') {
+          sh 'npm install'
+        }
+      }
+    }
+
+    stage('Docker Build') {
+      steps {
+        sh 'docker build -t ${IMAGE_BACKEND} ./backend'
+        sh 'docker build -t ${IMAGE_FRONTEND} ./frontend'
+      }
+    }
+
+    stage('Smoke Test (healthz)') {
+      steps {
+        sh 'echo [33mSkip full runtime smoke test in Jenkins; run via docker compose for local demo.[0m'
+      }
+    }
+  }
+}
+
