@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chaos-node-app
+  labels:
+    app: chaos-node-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: chaos-node-app
+  template:
+    metadata:
+      labels:
+        app: chaos-node-app
+    spec:
+      containers:
+        - name: chaos-node-app
+          # For local Minikube use `imagePullPolicy: Never` and build the image name exactly.
+          # Example image name: chaos-node-app:1.0
+          image: chaos-node-app:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
